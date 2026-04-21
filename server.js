@@ -1,0 +1,20 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+require('dotenv').config();
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/', (req, res) => res.json({ message: 'API do Diário de Leituras funcionando.' }));
+
+app.use('/api/books', require('./routes/bookRoutes'));
+
+mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/book_diary')
+  .then(() =>
+    app.listen(process.env.PORT || 3000, () =>
+      console.log(`Servidor rodando`)
+    )
+  );
